@@ -21,6 +21,8 @@ import sys
 from pathlib import Path
 from typing import Dict, Set
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACTS_DIR = ROOT / "contracts"
 
@@ -35,10 +37,14 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "is_contract_paused",
         "create_hunt",
         "clone_hunt",
+        "clone_hunt_with_answers",
         "set_time_bonus_config",
         "set_max_attempts_per_clue",
         "update_hunt_description",
         "set_max_players",
+        "set_registration_deadline",
+        "set_team_mode",
+        "set_allow_partial_scoring",
         "get_hunt_end_time",
         "add_clue",
         "add_clues",
@@ -63,6 +69,8 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "blacklist_creator",
         "remove_from_blacklist",
         "is_blacklisted",
+        "ban_player",
+        "unban_player",
         "complete_hunt",
         "register_player",
         "generate_invite_code",
@@ -103,11 +111,22 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "pause_rewards",
         "unpause_rewards",
         "get_pause_state",
+        "set_rate_limit_admin",
+        "set_creator_hunt_limit",
+        "set_default_hunt_creation_limit",
+        "get_creator_rate_limit_status",
         "get_schema_version",
         "initialize_schema",
         "run_migration",
         "rollback_migration",
         "get_health_dashboard",
+        "propose_upgrade",
+        "upgrade",
+        "set_upgrade_timelock",
+        "get_upgrade_proposal",
+        "get_upgrade_timelock",
+        "get_upgrade_history",
+        "get_migration_history",
     },
     "reward-manager": {
         "accept_admin",
@@ -125,7 +144,6 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "distribute_batch_authorized",
         "distribute_proportional",
         "distribute_rewards",
-        "distribute_rewards_authorized",
         "distribute_rewards_legacy",
         "emergency_withdraw",
         "freeze_pool",
@@ -151,6 +169,7 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "get_schema_version",
         "get_total_xlm_distributed",
         "get_upgrade_history",
+        "get_migration_history",
         "get_upgrade_proposal",
         "get_upgrade_timelock",
         "get_vesting_status",
@@ -190,11 +209,12 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "update_pool_config",
         "validate_pool",
         "verify_distribution",
+        "upgrade",
     },
     "nft-reward": {
-        "initialize",
         "get_schema_version",
         "get_upgrade_history",
+        "get_migration_history",
         "get_upgrade_proposal",
         "get_upgrade_timelock",
         "initialize_schema",
@@ -234,6 +254,7 @@ EXPECTED_FUNCTIONS: Dict[str, Set[str]] = {
         "get_nfts_by_hunt",
         "get_hunt_nft_count",
         "burn_nft",
+        "upgrade",
     },
 }
 
